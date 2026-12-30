@@ -1,0 +1,35 @@
+{
+  "buildCommand": "prisma generate && next build",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/lead-followup",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/weekly-digest",
+      "schedule": "0 8 * * 1"
+    },
+    {
+      "path": "/api/cron/monthly-report",
+      "schedule": "0 7 1 * *"
+    },
+    {
+      "path": "/api/cron/low-stock",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/cron/sync-campaigns",
+      "schedule": "0 */6 * * *"
+    }
+  ]
+}
