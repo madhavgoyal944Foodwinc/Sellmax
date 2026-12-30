@@ -187,3 +187,4 @@ Go to `/admin` to manage clients.
 - `/api/health` endpoint can be used with UptimeRobot (free) for uptime monitoring
 - Set up UptimeRobot at uptimerobot.com to ping `/api/health` every 5 minutes
 # trigger deploy
+ 
