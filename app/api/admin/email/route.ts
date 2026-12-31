@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     for (let i = 0; i < batch.length; i += 50) {
       const chunk = batch.slice(i, i + 50);
       try {
-        await resend.batch.send(chunk);
+        await getResend().batch.send(chunk);
         sent += chunk.length;
       } catch {
         errors += chunk.length;
