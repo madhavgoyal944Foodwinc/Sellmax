@@ -1,10 +1,12 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM = process.env.EMAIL_FROM ?? 'GrowthMark <noreply@growthmark.in>';
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY ?? 'placeholder');
+}
+const FROM = process.env.EMAIL_FROM ?? 'SellMax <noreply@sellmax.in>';
 
 export async function sendWelcomeEmail(to: string, name: string) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: 'Welcome to GrowthMark! 🚀',
     html: `
@@ -22,7 +24,7 @@ export async function sendWelcomeEmail(to: string, name: string) {
 }
 
 export async function sendCreativeReadyEmail(to: string, name: string, count: number) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `${count} new creative${count > 1 ? 's' : ''} ready for your approval`,
     html: `
@@ -39,7 +41,7 @@ export async function sendCreativeReadyEmail(to: string, name: string, count: nu
 }
 
 export async function sendNewLeadEmail(to: string, businessName: string, leadName: string, source: string) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `New enquiry from ${leadName}`,
     html: `
@@ -56,7 +58,7 @@ export async function sendNewLeadEmail(to: string, businessName: string, leadNam
 }
 
 export async function sendSubscriptionConfirmEmail(to: string, name: string, plan: string, amount: string) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `Subscription activated — ${plan} Plan`,
     html: `
@@ -73,7 +75,7 @@ export async function sendSubscriptionConfirmEmail(to: string, name: string, pla
 }
 
 export async function sendPasswordResetEmail(to: string, name: string, resetUrl: string) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: 'Reset your GrowthMark password',
     html: `
@@ -104,7 +106,7 @@ export async function sendClientInviteEmail(
   tempPassword: string,
 ) {
   const loginUrl = `${process.env.NEXT_PUBLIC_APP_URL}/login`;
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `Your GrowthMark website is ready — ${businessName}`,
     html: `
@@ -136,7 +138,7 @@ export async function sendWebsiteLiveEmail(
   businessName: string,
   siteUrl: string,
 ) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `🎉 Your website is live — ${businessName}`,
     html: `
@@ -205,7 +207,7 @@ export async function sendMonthlyReportEmail(
       </div>
     </div>` : '';
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `Your GrowthMark Monthly Report — ${month}`,
     html: `
@@ -232,7 +234,7 @@ export async function sendNewBookingEmail(
   date: string,
   timeSlot: string,
 ) {
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `New booking from ${customerName}`,
     html: `
@@ -292,7 +294,7 @@ export async function sendWeeklyDigestEmail(
       <div style="font-size:11px;color:#64748b;margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;">${label}</div>
     </div>`;
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `Your week at a glance — ${businessName}`,
     html: `
@@ -334,7 +336,7 @@ export async function sendLeadFollowUpReminderEmail(
       <td style="padding:10px 12px;color:#ef4444;font-weight:600;">${l.hoursAgo}h ago</td>
     </tr>`).join('');
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `⏰ ${leads.length} lead${leads.length > 1 ? 's' : ''} waiting for follow-up — ${businessName}`,
     html: `
@@ -383,7 +385,7 @@ export async function sendReviewNudgeEmail(
   );
   const waLink  = `https://wa.me/${customerPhone.replace(/\D/g, '')}?text=${waText}`;
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM, to,
     subject: `Ask ${customerName} for a Google review ⭐`,
     html: `
@@ -432,7 +434,7 @@ export async function sendOrderConfirmationEmail(
 ) {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growthmark.in';
   const totalStr = `₹${(totalPaise / 100).toLocaleString('en-IN')}`;
-  await resend.emails.send({
+  await getResend().emails.send({
     from:    FROM,
     to,
     subject: `🛒 New Order ${orderNumber} — ${businessName}`,
