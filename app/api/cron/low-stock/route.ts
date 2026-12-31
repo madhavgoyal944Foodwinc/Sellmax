@@ -3,8 +3,8 @@ import { db } from '@/lib/db';
 import { apiError, apiOk } from '@/lib/utils';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM   = process.env.EMAIL_FROM ?? 'GrowthMark <noreply@growthmark.in>';
+const getResend = () => new Resend(process.env.RESEND_API_KEY ?? 'placeholder');
+const FROM   = process.env.EMAIL_FROM ?? 'SellMax <noreply@sellmax.in>';
 
 // Runs daily. Finds products with stockQty at or below lowStockThreshold
 // and sends one email per client listing all items that need restocking.
@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       const outCount = products.filter(p => p.stockQty === 0).length;
       const lowCount = products.filter(p => (p.stockQty ?? 0) > 0).length;
 
-      await resend.emails.send({
+      await getResend().emails.send({
         from: FROM, to: client.user.email,
         subject: `📦 ${products.length} item${products.length !== 1 ? 's' : ''} need restocking — ${client.businessName}`,
         html: `

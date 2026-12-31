@@ -5,8 +5,8 @@ import { db } from '@/lib/db';
 import { apiError, apiOk } from '@/lib/utils';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM   = process.env.EMAIL_FROM ?? 'GrowthMark <noreply@growthmark.in>';
+const getResend = () => new Resend(process.env.RESEND_API_KEY ?? 'placeholder');
+const FROM   = process.env.EMAIL_FROM ?? 'SellMax <noreply@sellmax.in>';
 
 const Schema = z.object({
   subject:      z.string().min(3).max(200),

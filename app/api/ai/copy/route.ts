@@ -4,7 +4,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { getClientFromSession } from '@/lib/auth';
 import { apiError, apiOk } from '@/lib/utils';
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const getAnthropic = () => new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY ?? 'placeholder' });
 
 const AD_TYPES = [
   'instagram_caption', 'facebook_ad', 'whatsapp_message',
@@ -84,7 +84,7 @@ ${FORMAT_GUIDE[adType]}
 
 IMPORTANT: Return ONLY valid JSON matching the format above. No extra text, no markdown, no explanation.`;
 
-    const message = await client.messages.create({
+    const message = await getAnthropic().messages.create({
       model:      'claude-sonnet-4-6',
       max_tokens: 1024,
       messages:   [{ role: 'user', content: prompt }],

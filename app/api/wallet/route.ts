@@ -5,8 +5,8 @@ import { db } from '@/lib/db';
 import { apiError, apiOk } from '@/lib/utils';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM   = process.env.EMAIL_FROM ?? 'GrowthMark <noreply@growthmark.in>';
+const getResend = () => new Resend(process.env.RESEND_API_KEY ?? 'placeholder');
+const FROM   = process.env.EMAIL_FROM ?? 'SellMax <noreply@sellmax.in>';
 
 export async function GET() {
   try {
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
 
     // Notify admin to apply the discount on next renewal
     const rupees = amount / 100;
-    resend.emails.send({
+    getResend().emails.send({
       from:    FROM,
       to:      process.env.ADMIN_EMAIL ?? 'admin@growthmark.in',
       subject: `Wallet redemption request — ${client.businessName}`,

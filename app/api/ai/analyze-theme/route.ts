@@ -5,7 +5,7 @@ import { apiError, apiOk } from '@/lib/utils';
 import type { AiTheme } from '@/app/sites/[slug]/types';
 import { FONT_PRESETS } from '@/lib/fontPresets';
 
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const getAnthropic = () => new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY ?? 'placeholder' });
 
 const SYSTEM_PROMPT = `You are a world-class brand designer and color theorist specialising in Indian small business websites. Your job is to analyse business photos and extract a precise, beautiful, on-brand color palette and design style.
 
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       source: { type: 'url', url },
     }));
 
-    const message = await anthropic.messages.create({
+    const message = await getAnthropic().messages.create({
       model:      'claude-sonnet-4-6',
       max_tokens: 1024,
       system:     SYSTEM_PROMPT,
